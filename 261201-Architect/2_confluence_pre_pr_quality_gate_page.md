@@ -63,3 +63,19 @@
 
 - **기존 PR Description 생성 기능 연계**: Local Quality Gate 수행 결과(Goal 달성 여부, 자체 리뷰·테스트 결과)를 기반으로 PR Description 자동 생성 시 심플한 Markdown 요약으로 반영
 - **포함 항목**: ① **Goal 달성 요약**, ② **품질·테스트 검증 요약** *(자체 리뷰 주요 조치 내역 및 테스트 통과 여부)*
+
+---
+
+## 6. 참고 벤치마크 비교: 제안 방안 vs T3 Code
+
+- **참고 문서**: [T3Code_주요기능_정리.md](./reference/T3Code/T3Code_주요기능_정리.md)
+
+| 구분 | T3 Code | 제안 방안 (Local Quality Gate) | 비고 (설계 참고 포인트) |
+| :--- | :--- | :--- | :--- |
+| **포지셔닝** | 멀티 에이전트를 묶어 실행·승인·PR까지 다루는 **오픈소스 컨트롤 플레인(GUI)** | 사내 Coding Agent 안에서 품질·Goal 수렴 루프를 수행하는 **내장 실행 파이프라인(Craft)** | 껍데기(운영/UX) vs 안쪽(품질 게이트 엔진) |
+| **로컬 → PR 흐름**<br>*(공통)* | 턴/브랜치 단위 Diff 리뷰 후 원클릭 Commit·Push·PR 생성 | Local Quality Gate 통과 후 PR 준비(PR Description 생성·Commit·Push) → GitHub PR | PR 전 로컬 완결 지향점은 동일 |
+| **검증 주체·방식**<br>*(차별)* | **턴·브랜치 단위 Diff 뷰어 제공** *(실제 리뷰·검증 절차는 개별 에이전트/사용자 운용에 위임)* | **`Review`(품질 판정) + `Verifier`(Goal 확인) 자동 피드백 루프**와 명확한 **완료·종료 조건(Exit Criteria)** 내장 | 범용 Diff 뷰어 vs 표준화된 자동 수렴 게이트 |
+| **PR 연계 내용**<br>*(차별)* | 원클릭 Commit·Push·PR 생성 및 **변경분(Diff) 기반 PR 제목·본문 자동 생성** *(스타일 설정 가능)* | 기존 PR Description 생성 기능에 **로컬 게이트 검증 결과(`① Goal 달성 요약 · ② 품질/테스트 검증 요약`)** 연계 | 단순 변경 요약 vs **검증 근거(Goal·품질·테스트) 포함 요약**으로 리뷰어 부담 경감 |
+| **권한·안전 통제**<br>*(차별)* | **사람 승인 빈도 조절** (`Permission Modes` + 데스크톱/모바일 승인) | **단계별 권한 격리** (`Analyzer·Review·Verifier`는 `Read-Only`, `Coding`만 `Write`, 런타임 차단) | `2. Coding` 내부에 위험 동작(삭제·외부 명령·Push) 승인 모드 조합 검토 가능 |
+| **장기 실행 안정성**<br>*(차별·참고)* | 백그라운드 서비스(`t3 service install`)로 상시 실행 유지 | 기존 **세션 산출물(`dashboard.md` 등) 기반 중단 Step 재개(Resume)** + 일시 오류 재시도 | 별도 데몬 대신 기존 3계층 세션 산출물 재활용이 구현·운영 면에서 유리 |
+| **작업 공간 격리**<br>*(T3 참고)* | **스레드별 Git Worktree 격리**, ACP/MCP 이종 에이전트 연동 | 사내 단일 Coding Agent 내부 실행 중심 | 자동 수정·회귀 방지를 위해 **`2. Coding`의 Worktree 격리 실행** 참고 가치 있음 |
