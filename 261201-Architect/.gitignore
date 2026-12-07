@@ -1,0 +1,7 @@
+# Excluded per user request
+reference/선배님_reports/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600">
+  <defs>
+    <style>
+      text {
+        font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
+      }
+    </style>
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F" />
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas Background -->
+  <rect x="0" y="0" width="1280" height="600" fill="#FFFFFF" />
+  <rect x="12" y="12" width="1256" height="576" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="40" y="54" font-size="22" font-weight="700" fill="#0F172A">PR 전 로컬 품질 게이트 (Pre-PR Quality Gate) Flow</text>
+  <text x="40" y="78" font-size="13.5" fill="#475569">구현 · 자체 리뷰 · 검증 근거를 로컬에서 한 번에 확보하여 GitHub PR 리뷰 병목 해소</text>
+
+  <!-- Top-right Pill -->
+  <rect x="920" y="34" width="320" height="34" rx="17" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" />
+  <text x="1080" y="56" font-size="12.5" font-weight="700" fill="#1E3A5F" text-anchor="middle">Built-in Craft  ·  /Craft:coding  ·  /Craft:pre-pr</text>
+
+  <!-- Subtle Header Divider -->
+  <line x1="40" y1="94" x2="1240" y2="94" stroke="#E2E8F0" stroke-width="1.2" />
+
+  <!-- ========================================================= -->
+  <!-- 1. LEFT ACTOR: 개발자 (코드 작성자)                        -->
+  <!-- ========================================================= -->
+  <g id="actor-developer">
+    <circle cx="80" cy="222" r="16" fill="#F1F5F9" stroke="#1E293B" stroke-width="2.8" />
+    <line x1="80" y1="238" x2="80" y2="284" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="54" y1="254" x2="106" y2="254" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="80" y1="284" x2="60" y2="316" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="80" y1="284" x2="100" y2="316" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+
+    <text x="80" y="344" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">개발자</text>
+    <text x="80" y="364" font-size="12.5" fill="#475569" text-anchor="middle">(코드 작성자)</text>
+
+    <rect x="28" y="378" width="104" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="80" y="399" font-size="11.5" font-weight="700" fill="#1E3A5F" text-anchor="middle">PR 전 품질 확보</text>
+  </g>
+
+  <!-- Arrow: 개발자 -> Local Coding Agent -->
+  <line x1="118" y1="266" x2="178" y2="266" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#arrowNavy)" />
+  <text x="148" y="252" font-size="11.5" font-weight="700" fill="#1E3A5F" text-anchor="middle">로컬 실행</text>
+  <text x="148" y="286" font-size="10.5" fill="#64748B" text-anchor="middle">/Craft:coding</text>
+
+  <!-- ========================================================= -->
+  <!-- 2. CLIENT CODING AGENT BOUNDARY (Local Gate + PR Prep)    -->
+  <!-- ========================================================= -->
+  <g id="client-coding-agent">
+    <rect x="184" y="108" width="874" height="362" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="7 5" />
+
+    <!-- Outer Boundary Header -->
+    <rect x="200" y="120" width="214" height="26" rx="13" fill="#E2E8F0" />
+    <text x="307" y="137" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Client · Coding Agent 영역</text>
+    <text x="1040" y="137" font-size="11.5" font-weight="600" fill="#64748B" text-anchor="end">Local Environment</text>
+
+    <!-- SUB-ZONE A: Local Quality Gate (Built-in Craft) -->
+    <rect x="200" y="156" width="610" height="300" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+    <text x="218" y="179" font-size="13" font-weight="700" fill="#1E3A5F">Local Quality Gate (로컬 품질 게이트)</text>
+    <text x="794" y="179" font-size="11.5" font-weight="600" fill="#64748B" text-anchor="end">Built-in Craft · Step Pipeline</text>
+
+    <!-- STEP 1: Analyzer (x=216..342, center=279) -->
+    <g filter="url(#cardShadow)">
+      <rect x="216" y="194" width="126" height="142" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+      <rect x="216" y="194" width="126" height="6" rx="3" fill="#94A3B8" />
+    </g>
+    <text x="279" y="224" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">1. Analyzer</text>
+    <rect x="241" y="234" width="76" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8" />
+    <text x="279" y="248" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Read-Only</text>
+    <text x="279" y="280" font-size="12" fill="#1E293B" text-anchor="middle">작업 맥락 파악</text>
+    <text x="279" y="300" font-size="12" fill="#1E293B" text-anchor="middle">변경 영향 분석</text>
+    <text x="279" y="322" font-size="10.5" fill="#64748B" text-anchor="middle">구현 기준 정리</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="342" y1="265" x2="362" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)" />
+
+    <!-- STEP 2: Coding (x=366..492, center=429) -->
+    <g filter="url(#cardShadow)">
+      <rect x="366" y="194" width="126" height="142" rx="9" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8" />
+      <rect x="366" y="194" width="126" height="6" rx="3" fill="#1E3A5F" />
+    </g>
+    <text x="429" y="224" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">2. Coding</text>
+    <rect x="395" y="234" width="68" height="20" rx="10" fill="#1E3A5F" />
+    <text x="429" y="248" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Write</text>
+    <text x="429" y="280" font-size="12" fill="#1E293B" text-anchor="middle">기능 코드 구현</text>
+    <text x="429" y="300" font-size="12" fill="#1E293B" text-anchor="middle">테스트 작성·실행</text>
+    <text x="429" y="322" font-size="10.5" fill="#64748B" text-anchor="middle">리뷰 Finding 수정</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="492" y1="265" x2="512" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)" />
+
+    <!-- STEP 3: Review (x=516..642, center=579) -->
+    <g filter="url(#cardShadow)">
+      <rect x="516" y="194" width="126" height="142" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+      <rect x="516" y="194" width="126" height="6" rx="3" fill="#64748B" />
+    </g>
+    <text x="579" y="224" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">3. Review</text>
+    <rect x="541" y="234" width="76" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8" />
+    <text x="579" y="248" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Read-Only</text>
+    <text x="579" y="280" font-size="12" fill="#1E293B" text-anchor="middle">코드 품질·보안 리뷰</text>
+    <text x="579" y="300" font-size="12" fill="#1E293B" text-anchor="middle">품질 목표 충족 판정</text>
+    <text x="579" y="322" font-size="10.5" fill="#64748B" text-anchor="middle">이슈 심각도 분류</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="642" y1="265" x2="662" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)" />
+
+    <!-- STEP 4: Verifier (x=666..792, center=729) -->
+    <g filter="url(#cardShadow)">
+      <rect x="666" y="194" width="126" height="142" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+      <rect x="666" y="194" width="126" height="6" rx="3" fill="#334155" />
+    </g>
+    <text x="729" y="224" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">4. Verifier</text>
+    <rect x="691" y="234" width="76" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8" />
+    <text x="729" y="248" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Read-Only</text>
+    <text x="729" y="286" font-size="12.5" font-weight="600" fill="#1E293B" text-anchor="middle">Goal 달성 확인</text>
+    <text x="729" y="312" font-size="11" fill="#64748B" text-anchor="middle">완료 조건 판정</text>
+
+    <!-- Feedback Loop 1: Step 3 (Review) -> Step 2 (Coding) -->
+    <path d="M 579 336 L 579 370 L 454 370 L 454 342" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowSlate)" />
+    <rect x="410" y="358" width="228" height="22" rx="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <text x="524" y="373" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Critical/High 발견 시 재수정 (최대 N회)</text>
+
+    <!-- Feedback Loop 2: Step 4 (Verifier) -> Step 2 (Coding) -->
+    <path d="M 729 336 L 729 402 L 388 402 L 388 342" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowMuted)" />
+    <rect x="442" y="390" width="228" height="22" rx="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <text x="556" y="405" font-size="11" font-weight="700" fill="#1E3A5F" text-anchor="middle">Goal 미달성 시 보완 루프 (최대 M회)</text>
+
+    <!-- Pre-PR Shortcut Note inside Gate -->
+    <rect x="216" y="422" width="576" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="504" y="438" font-size="11" fill="#475569" text-anchor="middle">
+      <tspan font-weight="700" fill="#1E3A5F">Tip.</tspan> 이미 작성한 코드는 <tspan font-weight="700" fill="#0F172A">/Craft:pre-pr</tspan> 로 현재 git diff 기준 <tspan font-weight="700" fill="#1E293B">3. Review</tspan> → <tspan font-weight="700" fill="#1E293B">4. Verifier</tspan> 만 즉시 실행 가능
+    </text>
+
+    <!-- Arrow inside Client: Local Quality Gate -> PR 준비 -->
+    <line x1="810" y1="265" x2="862" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)" />
+    <text x="836" y="252" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">결과 연계</text>
+
+    <!-- SUB-ZONE B: PR 준비 (Calm Light Client Card) -->
+    <g id="pr-prep-card" filter="url(#cardShadow)">
+      <rect x="868" y="182" width="174" height="176" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+      <!-- Calm Light Header matching Client style -->
+      <rect x="868" y="182" width="174" height="38" rx="9" fill="#F1F5F9" />
+      <rect x="868" y="208" width="174" height="12" fill="#F1F5F9" />
+      <line x1="868" y1="220" x2="1042" y2="220" stroke="#CBD5E1" stroke-width="1" />
+
+      <!-- Simple Document Icon -->
+      <rect x="914" y="192" width="13" height="16" rx="2" fill="none" stroke="#334155" stroke-width="1.7" />
+      <line x1="917" y1="197.5" x2="924" y2="197.5" stroke="#334155" stroke-width="1.4" />
+      <line x1="917" y1="202.5" x2="924" y2="202.5" stroke="#334155" stroke-width="1.4" />
+
+      <text x="936" y="206" font-size="14" font-weight="700" fill="#0F172A">PR 준비</text>
+
+      <!-- Sub-header -->
+      <text x="955" y="244" font-size="11.5" font-weight="700" fill="#1E3A5F" text-anchor="middle">PR Description 생성</text>
+      <line x1="884" y1="254" x2="1026" y2="254" stroke="#E2E8F0" stroke-width="1" />
+
+      <!-- Evidence Checklist -->
+      <text x="884" y="278" font-size="12" fill="#1E293B"><tspan font-weight="700" fill="#1E3A5F">✓</tspan> Goal 달성 요약</text>
+      <text x="884" y="302" font-size="12" fill="#1E293B"><tspan font-weight="700" fill="#1E3A5F">✓</tspan> 품질·테스트 검증 요약</text>
+
+      <!-- Bottom Action Pill -->
+      <rect x="892" y="320" width="126" height="24" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+      <text x="955" y="336" font-size="11" font-weight="700" fill="#1E3A5F" text-anchor="middle">Commit · Push</text>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 3. HANDOFF TO GITHUB -> 개발자 (코드 리뷰어)               -->
+  <!-- ========================================================= -->
+  <line x1="1058" y1="266" x2="1152" y2="266" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#arrowNavy)" />
+  <rect x="1068" y="232" width="76" height="24" rx="6" fill="#1E293B" />
+  <text x="1106" y="248" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">GitHub PR</text>
+  <text x="1106" y="284" font-size="10.5" fill="#64748B" text-anchor="middle">PR 생성 · 리뷰 요청</text>
+
+  <!-- ========================================================= -->
+  <!-- 4. RIGHT ACTOR: 개발자 (코드 리뷰어)                       -->
+  <!-- ========================================================= -->
+  <g id="actor-reviewer">
+    <circle cx="1198" cy="222" r="16" fill="#F1F5F9" stroke="#1E293B" stroke-width="2.8" />
+    <line x1="1198" y1="238" x2="1198" y2="284" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="1172" y1="254" x2="1224" y2="254" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="1198" y1="284" x2="1178" y2="316" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+    <line x1="1198" y1="284" x2="1218" y2="316" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round" />
+
+    <text x="1198" y="344" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">개발자</text>
+    <text x="1198" y="364" font-size="12.5" fill="#475569" text-anchor="middle">(코드 리뷰어)</text>
+
+    <rect x="1140" y="378" width="116" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="1198" y="397" font-size="11.5" font-weight="700" fill="#1E3A5F" text-anchor="middle">핵심 로직·설계</text>
+    <text x="1198" y="413" font-size="11.5" font-weight="700" fill="#1E3A5F" text-anchor="middle">집중 리뷰</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 5. BOTTOM AS-IS -> TO-BE SUMMARY STRIP                    -->
+  <!-- ========================================================= -->
+  <g id="summary-strip">
+    <rect x="40" y="492" width="1200" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <!-- AS-IS -->
+    <rect x="58" y="514" width="60" height="28" rx="6" fill="#E2E8F0" />
+    <text x="88" y="533" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">AS-IS</text>
+    <text x="132" y="523" font-size="13" font-weight="600" fill="#1E293B">test · review craft를 사용자가 개별 수동 실행해야 함</text>
+    <text x="132" y="545" font-size="12.5" fill="#64748B">코드 생산량 증가로 검토량 급증 → PR 리뷰 병목 심화</text>
+
+    <!-- Center Transition Arrow -->
+    <line x1="600" y1="528" x2="646" y2="528" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#arrowNavy)" />
+
+    <!-- TO-BE -->
+    <rect x="668" y="514" width="62" height="28" rx="6" fill="#1E3A5F" />
+    <text x="699" y="533" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">TO-BE</text>
+    <text x="744" y="523" font-size="13" font-weight="700" fill="#0F172A">로컬 품질 게이트 통과 → PR Description 생성·Push 후 GitHub PR 생성</text>
+    <text x="744" y="545" font-size="12.5" fill="#334155">작성자 품질 확신 + 리뷰어 핵심 로직 집중 → PR 리뷰 병목 해소</text>
+  </g>
+</svg>
