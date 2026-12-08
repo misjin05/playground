@@ -1,6 +1,6 @@
 # [아이디어] PR 전 로컬 품질 게이트 (Pre-PR Quality Gate) 강화 방안
 
-> **한 줄 요약**: AI 코딩 확산으로 급증한 GitHub PR 리뷰 병목 해소를 위해, 구현(`Analyzer → Coding`)과 **병렬 다관점 검증(`3. Verification`: `Goal-Verifier` · `Code-Verifier`)**을 통합한 내장 Craft(`/Craft:coding`, `/Craft:pre-pr`)를 제공하여 **PR 생성 전 로컬에서 객관적인 1차 품질과 검증 근거 확보**
+> **한 줄 요약**: AI 코딩 확산으로 급증한 GitHub PR 리뷰 병목 해소를 위해, 구현(`Analyzer → Coding`)과 **병렬 다관점 로컬 리뷰(`3. Local Review`: `Goal-Verifier` · `Code-Verifier`)**를 통합한 내장 Craft(`/Craft:coding`, `/Craft:pre-pr`)를 제공하여 **PR 생성 전 로컬에서 객관적인 1차 품질과 검증 근거 확보**
 
 ---
 
@@ -29,8 +29,8 @@
 <img src="./2_pre_pr_quality_gate_flow.png" alt="PR 전 로컬 품질 게이트 Flow" width="900" />
 
 ### 3.1 진입점 (2-Track)
-- **`/Craft:coding` (코딩 에이전트 통합형)**: `1. Analyzer`(Goal 명세 확정) → `2. Coding`(구현·단위 테스트) → `3. Verification`(병렬 검증)을 하나의 수렴 루프로 통합 제공
-- **`/Craft:pre-pr` (PR 직전 Diff 점검형)**: 이미 작성한 코드(`code diff`)를 대상으로 `2. Coding`을 생략하고 `1. Analyzer`(Goal 명세 확인) → **`3. Verification` (`Goal-Verifier` · `Code-Verifier` 병렬 수행)**만 즉시 실행
+- **`/Craft:coding` (코딩 에이전트 통합형)**: `1. Analyzer`(Goal 명세 확정) → `2. Coding`(구현·단위 테스트) → `3. Local Review`(병렬 검증)을 하나의 수렴 루프로 통합 제공
+- **`/Craft:pre-pr` (PR 직전 Diff 점검형)**: 이미 작성한 코드(`code diff`)를 대상으로 `2. Coding`을 생략하고 `1. Analyzer`(Goal 명세 확인) → **`3. Local Review` (`Goal-Verifier` · `Code-Verifier` 병렬 수행)**만 즉시 실행
 
 ### 3.2 단계별 역할 및 Step 속성 분리 (Step Pipeline)
 
@@ -38,13 +38,13 @@
 
 | 단계 | 권한 | 실행 에이전트 | 핵심 역할 및 주요 산출물 |
 | :--- | :---: | :---: | :--- |
-| **1. Analyzer** | `Read-Only` | 사내 Coding Agent | 작업 맥락 파악·변경 영향 분석, **사용자 질문을 통해** 모호한 요구사항을 구체화하여 **Goal 명세(체크리스트) 확정** *(확정된 Goal 명세를 `Coding`과 `Verification`에 공통 계약으로 전달)* |
-| **2. Coding** | `Write` | 사내 Coding Agent | 확정된 Goal 명세 기반 기능 코드 구현, **단위 테스트 작성·실행**, `Verification` 통합 Finding 수정 후 `code diff` 산출 |
-| **3. Verification**<br>*(병렬 2종)* | `Read-Only` | **외부 에이전트 위임 가능**<br>*(예: 사내 서빙 Claude 등)* | 구현 대화 이력을 배제한 새 컨텍스트(Fresh Context)에서 `Goal 명세` + `code diff`만 입력받아 **2개 관점(`Goal-Verifier` · `Code-Verifier`) 독립·병렬 검증** |
+| **1. Analyzer** | `Read-Only` | 사내 Coding Agent | 작업 맥락 파악·변경 영향 분석, **사용자 질문을 통해** 모호한 요구사항을 구체화하여 **Goal 명세(체크리스트) 확정** *(확정된 Goal 명세를 `Coding`과 `Local Review`에 공통 계약으로 전달)* |
+| **2. Coding** | `Write` | 사내 Coding Agent | 확정된 Goal 명세 기반 기능 코드 구현, **단위 테스트 작성·실행**, `Local Review` 통합 Finding 수정 후 `code diff` 산출 |
+| **3. Local Review**<br>*(병렬 2종)* | `Read-Only` | **외부 에이전트 위임 가능**<br>*(예: 사내 서빙 Claude 등)* | 구현 대화 이력을 배제한 새 컨텍스트(Fresh Context)에서 `Goal 명세` + `code diff`만 입력받아 **2개 관점(`Goal-Verifier` · `Code-Verifier`) 독립·병렬 검증** |
 
 #### 3.3 병렬 Verifier 2종 구성 (금붕어 검증단)
 
-`3. Verification`은 서로 직교하는 두 질문 — **“요구한 대로 만들었는가?”(`Goal-Verifier`)**와 **“잘 만들었는가?”(`Code-Verifier`)** — 을 병렬로 검증합니다.
+`3. Local Review`는 서로 직교하는 두 질문 — **“요구한 대로 만들었는가?”(`Goal-Verifier`)**와 **“잘 만들었는가?”(`Code-Verifier`)** — 을 병렬로 검증합니다.
 
 | Verifier | 핵심 질문 · 검증 관점 | 주요 입력 | 판정 방식 / 통과 기준 |
 | :--- | :--- | :--- | :--- |
@@ -52,8 +52,8 @@
 | **`Code-Verifier`** | **“잘 만들었는가?” (코드 품질·보안)** — 버그, 예외 처리, 보안 취약점(`Critical/High`), 설계·컨벤션 결함 적발 | `code diff` + 변경 주변 코드 | `Critical / High` 이슈 **0건** |
 
 > **핵심 설계 포인트**
-> 1. **권한 격리 (`Write` 최소화)**: 쓰기 권한을 `2. Coding` 단계에만 엄격히 한정하고 `Analyzer`·`Verification`은 `Read-Only`로 분리해 실행 안전성 확보
-> 2. **코끼리-금붕어(Elephant-Goldfish) 검증 분리**: 맥락과 수정 이력을 유지하는 구현(`Analyzer·Coding`)과 달리, `3. Verification`의 각 Verifier는 구현 과정의 대화 히스토리를 의도적으로 비운 **Fresh Context**로 병렬 실행해 확증 편향(Confirmation Bias) 차단
+> 1. **권한 격리 (`Write` 최소화)**: 쓰기 권한을 `2. Coding` 단계에만 엄격히 한정하고 `Analyzer`·`Local Review`는 `Read-Only`로 분리해 실행 안전성 확보
+> 2. **코끼리-금붕어(Elephant-Goldfish) 검증 분리**: 맥락과 수정 이력을 유지하는 구현(`Analyzer·Coding`)과 달리, `3. Local Review`의 각 Verifier는 구현 과정의 대화 히스토리를 의도적으로 비운 **Fresh Context**로 병렬 실행해 확증 편향(Confirmation Bias) 차단
 > 3. **외부 에이전트 위임 (Cross-Agent Verification)**: `Read-Only/Write`처럼 **실행 에이전트 지정**을 Step의 속성으로 지원. 사내 서빙 중인 외부 AI 에이전트(예: **Claude** 등)에 Verifier를 위임함으로써, 작성 에이전트와 동일한 맹점(Same-Agent Blind Spot)을 제거하고 Verifier별 특화 에이전트 활용 가능
 > 4. **Goal 명세 중심 검증 & 3값 판정(`합격·불합격·판정 불가`)**: `1. Analyzer`에서 사용자 질문을 통해 **Goal 명세**를 명확히 확정해 `Coding`과 `Goal-Verifier`의 공통 기준으로 고정하고, `Goal-Verifier`가 근거가 부족한 조건을 억지로 통과시키지 않고 **`판정 불가`**로 분리함으로써 검증 신뢰도 확보
 
@@ -88,9 +88,9 @@
 | :--- | :--- | :--- | :--- |
 | **포지셔닝** | 외부 코딩 에이전트를 실행 엔진으로 연결해 묶어 다루는 **멀티 에이전트 관리·승인 GUI** | 사내 Coding Agent 안에서 품질·Goal 수렴 루프를 수행하는 **내장 실행 파이프라인(Craft)** | **멀티 에이전트 관리·승인 GUI** vs **내장 품질 게이트 파이프라인** *(상호 보완 관점)* |
 | **로컬 → PR 흐름**<br>*(공통)* | 턴/브랜치 단위 Diff 리뷰 후 원클릭 Commit·Push·PR 생성 | Local Quality Gate 통과 후 PR 준비(PR Description 생성·Commit·Push) → GitHub PR | PR 전 로컬 완결 지향점은 동일 |
-| **검증 주체·방식**<br>*(차별)* | **턴·브랜치 단위 Diff 뷰어 제공** *(실제 리뷰·검증 절차는 개별 에이전트/사용자 운용에 위임)* | **`3. Verification` 병렬 2종 금붕어 Verifier (`Goal-Verifier` · `Code-Verifier`)**의 Fresh-Context 검증(`합격/불합격/판정 불가`) + **단일 통합 보완 루프** 및 명확한 **완료·종료 조건(Exit Criteria)** 내장 | 범용 Diff 뷰어 vs 확증 편향을 차단하는 표준화 자동 수렴 게이트 |
-| **외부 에이전트 연계**<br>*(공통·차별)* | ACP/MCP 기반 이종 코딩 에이전트 연동 | Step 속성으로 **외부 에이전트 위임** 지원 *(예: 사내 Coding Agent로 `Coding`, 사내 서빙 외부 AI(Claude 등)에 `Verification` 위임)* | 교차 에이전트(Cross-Agent) 검증으로 동일 에이전트 맹점 제거 |
+| **검증 주체·방식**<br>*(차별)* | **턴·브랜치 단위 Diff 뷰어 제공** *(실제 리뷰·검증 절차는 개별 에이전트/사용자 운용에 위임)* | **`3. Local Review` 병렬 2종 금붕어 Verifier (`Goal-Verifier` · `Code-Verifier`)**의 Fresh-Context 검증(`합격/불합격/판정 불가`) + **단일 통합 보완 루프** 및 명확한 **완료·종료 조건(Exit Criteria)** 내장 | 범용 Diff 뷰어 vs 확증 편향을 차단하는 표준화 자동 수렴 게이트 |
+| **외부 에이전트 연계**<br>*(공통·차별)* | ACP/MCP 기반 이종 코딩 에이전트 연동 | Step 속성으로 **외부 에이전트 위임** 지원 *(예: 사내 Coding Agent로 `Coding`, 사내 서빙 외부 AI(Claude 등)에 `Local Review` 위임)* | 교차 에이전트(Cross-Agent) 검증으로 동일 에이전트 맹점 제거 |
 | **PR 연계 내용**<br>*(차별)* | 원클릭 Commit·Push·PR 생성 및 **변경분(Diff) 기반 PR 제목·본문 자동 생성** *(스타일 설정 가능)* | 기존 PR Description 생성 기능에 **로컬 게이트 검증 결과(`① Goal 달성 요약 · ② 코드 리뷰/테스트 요약`)** 연계 | **Diff 중심 PR 본문 생성** vs **검증 근거(Goal·리뷰·테스트) 포함 요약** |
-| **권한·안전 통제**<br>*(차별)* | **사람 승인 빈도 조절** (`Permission Modes` + 데스크톱/모바일 승인) | **단계별 권한 격리** (`Analyzer·Verification`은 `Read-Only`, `Coding`만 `Write`, 런타임 차단) | `2. Coding` 내부에 위험 동작(삭제·외부 명령·Push) 승인 모드 조합 검토 가능 |
+| **권한·안전 통제**<br>*(차별)* | **사람 승인 빈도 조절** (`Permission Modes` + 데스크톱/모바일 승인) | **단계별 권한 격리** (`Analyzer·Local Review`는 `Read-Only`, `Coding`만 `Write`, 런타임 차단) | `2. Coding` 내부에 위험 동작(삭제·외부 명령·Push) 승인 모드 조합 검토 가능 |
 | **장기 실행 안정성**<br>*(차별·참고)* | 백그라운드 서비스(`t3 service install`)로 상시 실행 유지 | 기존 **세션 산출물(`dashboard.md` 등) 기반 중단 Step 재개(Resume)** + 일시 오류 재시도·사내 기본 에이전트 Fallback | 별도 데몬 대신 기존 3계층 세션 산출물 재활용이 구현·운영 면에서 유리 |
 | **작업 공간 격리**<br>*(T3 참고)* | **스레드별 Git Worktree 격리**, 이종 에이전트 병렬 운용 | 사내 단일 Coding Agent 내부 실행 중심 | 자동 수정·회귀 방지를 위해 **`2. Coding`의 Worktree 격리 실행** 참고 가치 있음 |

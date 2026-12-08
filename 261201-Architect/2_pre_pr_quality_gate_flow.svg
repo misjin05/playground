@@ -129,9 +129,9 @@
     <rect x="507" y="302" width="50" height="18" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9" />
     <text x="532" y="314.5" font-size="9.5" font-weight="700" fill="#1E3A5F" text-anchor="middle">code diff</text>
 
-    <!-- STEP 3: Verification Group (x=572..812, y=190..402) -->
+    <!-- STEP 3: Local Review Group (x=572..812, y=190..402) -->
     <rect x="572" y="190" width="240" height="212" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" />
-    <text x="584" y="209" font-size="13" font-weight="700" fill="#0F172A">3. Verification</text>
+    <text x="584" y="209" font-size="13" font-weight="700" fill="#0F172A">3. Local Review</text>
     <rect x="698" y="195" width="102" height="19" rx="9.5" fill="#E2E8F0" />
     <text x="749" y="208" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">Read-Only · 병렬</text>
 
@@ -165,7 +165,7 @@
     <!-- Pre-PR Shortcut Note inside Gate -->
     <rect x="212" y="444" width="600" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
     <text x="512" y="459" font-size="10.5" fill="#475569" text-anchor="middle">
-      <tspan font-weight="700" fill="#1E3A5F">Tip.</tspan> <tspan font-weight="700" fill="#0F172A">/Craft:pre-pr</tspan> : code diff 기준 <tspan font-weight="700" fill="#1E293B">1. Analyzer → 3. Verification(병렬)</tspan> 즉시 실행
+      <tspan font-weight="700" fill="#1E3A5F">Tip.</tspan> <tspan font-weight="700" fill="#0F172A">/Craft:pre-pr</tspan> : code diff 기준 <tspan font-weight="700" fill="#1E293B">1. Analyzer → 3. Local Review(병렬)</tspan> 즉시 실행
     </text>
 
     <!-- Arrow inside Client: Local Quality Gate -> PR 준비 -->
